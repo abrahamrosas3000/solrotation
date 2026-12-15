@@ -153,3 +153,7 @@ details.more[open] summary::before { content: "− "; }
   .cb { grid-template-columns: 90px 1fr 70px; }
   .bar { width: 60px; }
 }
+
+/* Animated 3D network */
+.netc { display: block; width: 100%; height: min(72vh, 640px); margin: 4px 0 0; touch-action: none; cursor: grab; background: radial-gradient(ellipse at 50% 45%, #ffffff 0%, #f4f4f2 70%, #ecebe8 100%); border-radius: 18px; }
+.hint { text-align: center; font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin: 8px 0 14px; }

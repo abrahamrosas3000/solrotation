@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { RotationMap } from "@/components/RotationMap";
-import { NetworkMap } from "@/components/NetworkMap";
+import { NetworkCanvas } from "@/components/NetworkCanvas";
 import { pct, pp, usd } from "@/lib/format";
 import { getRotation } from "@/lib/rotation";
 import { todayReport } from "@/lib/today";
@@ -18,9 +18,10 @@ export default async function Home() {
         <div className="hero-copy">
           <div className="label">Solana narratives · CoinGecko data · live</div>
           <h1>Where is Solana&apos;s money rotating?</h1>
-          <p className="lead">Every dot is a Solana token. Every hub is a narrative. Filled hubs gained share of Solana&apos;s narrative value this week and sit closer to the core; hollow hubs lost it.</p>
+          <p className="lead">Every dot is a Solana token. Every hub is a narrative. Gainers of share this week are filled and pulled toward the core; losers are hollow and drift out.</p>
         </div>
-        <NetworkMap sectors={rot.sectors} />
+        <NetworkCanvas hubs={rot.sectors.map((s) => ({ id: s.def.id, name: s.def.name, share: s.share, d7: s.dShare7, coins: s.coins.slice(0, 160).map((c) => ({ id: c.id, sym: c.symbol, cap: c.marketCap, up: c.ch7 >= 0 })) }))} />
+        <p className="hint">Drag to rotate · click a narrative · filled = gaining share, hollow = losing</p>
         <div className="pills">
           <span className="pill"><span>Narratives</span><b>{rot.sectors.length}</b></span>
           <span className="pill"><span>Tokens</span><b>{new Set(rot.sectors.flatMap((s) => s.coins.map((c) => c.id))).size.toLocaleString("en-US")}</b></span>
