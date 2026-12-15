@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RotationMap } from "@/components/RotationMap";
+import { NetworkMap } from "@/components/NetworkMap";
 import { pct, pp, usd } from "@/lib/format";
 import { getRotation } from "@/lib/rotation";
 import { todayReport } from "@/lib/today";
@@ -14,46 +15,25 @@ export default async function Home() {
   return (
     <main>
       <section className="hero">
-        <div>
-          <div className="label">Solana narratives · CoinGecko data · updated every 10 min</div>
-          <h1>
-            Where is Solana&apos;s
-            <br />
-            <span className="grad">money rotating?</span>
-          </h1>
-          <p className="lead">
-            Market cap gets the headlines. Share tells you where money is moving: which Solana narratives are taking a bigger slice, and which are being sold to pay for it.
-          </p>
-          <Link href={`/report/${rep.date}`} className="headline-card">
-            <span className="label">Today&apos;s report · {rep.date}</span>
-            <b>{rep.headline}</b>
-            <span className="muted">Read it, share it, stamp it on Solana →</span>
-          </Link>
+        <div className="hero-copy">
+          <div className="label">Solana narratives · CoinGecko data · live</div>
+          <h1>Where is Solana&apos;s money rotating?</h1>
+          <p className="lead">Every dot is a Solana token. Every hub is a narrative. Filled hubs gained share of Solana&apos;s narrative value this week and sit closer to the core; hollow hubs lost it.</p>
         </div>
-        <div className="hero-art">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="" />
+        <NetworkMap sectors={rot.sectors} />
+        <div className="pills">
+          <span className="pill"><span>Narratives</span><b>{rot.sectors.length}</b></span>
+          <span className="pill"><span>Tokens</span><b>{new Set(rot.sectors.flatMap((s) => s.coins.map((c) => c.id))).size.toLocaleString("en-US")}</b></span>
+          <span className="pill"><span>Value</span><b>{usd(rot.totalMarketCap)}</b></span>
+          <span className="pill"><span>In</span><b className="up">{lead.def.name} {pp(lead.dShare7)}</b></span>
+          <span className="pill"><span>Out</span><b className="down">{lag.def.name} {pp(lag.dShare7)}</b></span>
         </div>
+        <Link href={`/report/${rep.date}`} className="headline-card">
+          <span className="label">Today&apos;s report · {rep.date}</span>
+          <b>{rep.headline}</b>
+          <span className="go">Read →</span>
+        </Link>
       </section>
-
-      <div className="stats">
-        <div>
-          <b>{rot.sectors.length}</b>
-          <span>Solana narratives tracked</span>
-        </div>
-        <div>
-          <b>{usd(rot.totalMarketCap)}</b>
-          <span>combined market cap</span>
-        </div>
-        <div>
-          <b className={lead.dShare7 >= 0 ? "" : "down"}>{lead.def.name}</b>
-          <span>biggest 7d share gain ({pp(lead.dShare7)})</span>
-        </div>
-        <div>
-          <b className="down">{lag.def.name}</b>
-          <span>biggest 7d share loss ({pp(lag.dShare7)})</span>
-        </div>
-      </div>
 
       <section className="section">
         <div className="section-head">

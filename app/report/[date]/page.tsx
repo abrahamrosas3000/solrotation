@@ -25,7 +25,7 @@ export default async function ReportPage({ params }: { params: Promise<{ date: s
         <div className="label">Daily rotation report · {rep.date} UTC</div>
         <h1 style={{ marginTop: 10 }}>{rep.headline}</h1>
         {rep.paragraphs.map((p, i) => (
-          <p key={i} className={i === 0 ? "note-summary" : ""} style={i ? { color: "#cdd2de" } : undefined}>{p}</p>
+          <p key={i} className={i === 0 ? "note-summary" : ""} >{p}</p>
         ))}
         <div className="chartbars">
           {[...rep.rows].sort((a, b) => b.dShare7 - a.dShare7).map((r) => (
