@@ -14,6 +14,8 @@ Market cap gets the headlines. **Share** tells you where money is actually movin
 ![Daily report](docs/sr-report.png)
 ![Sector](docs/sr-sector.png)
 
+Demo video: [docs/solrotation-demo.mp4](docs/solrotation-demo.mp4)
+
 Built from scratch during the CoinGecko × Superteam hackathon (December 2026).
 
 ## Setup
